@@ -1,0 +1,6 @@
+*.env
+chromedriver.exe
+main copy.py
+/songs/
+/.venv/
+/__pycache__/
