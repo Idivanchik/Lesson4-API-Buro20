@@ -1,4 +1,3 @@
-# from bs4 import BeautifulSoup
 from dotenv import load_dotenv
 import os
 from pathlib import Path
@@ -41,10 +40,6 @@ def download_song_image(access_token, song_info=False, song_id=False):
 
 
 def download_song_text(song_info=False, song_id=False):
-    # response = requests.get(song["url"]) <--- Заготовка под метод из урока (не работает?)
-    # response.raise_for_status()
-    # text = BeautifulSoup(response.text, lxml).find("div", "Lyrics__Container-sc-12f9e8d3-1 jhVhlB")
-    # print(text)
     if song_id and not song_info:
         song_info = get_song_info(song_id=song_id, access_token=access_token)
     custom_options = Options()
@@ -60,7 +55,7 @@ def download_song_text(song_info=False, song_id=False):
     Path(path).mkdir(parents=True, exist_ok=True)
     with open(f"{path}/{sanitize(song_info["title"])}.txt", "w", encoding="utf-8") as file:
         file.write(text)
-
+        
 
 def get_artist_info(artist_id, access_token):
     url = f"https://api.genius.com/artists/{artist_id}"
@@ -112,17 +107,3 @@ def search_by_name(name, access_token):
             break
         params["page"] += 1
     return hits
-
-# Нужен ли здесь этот код?
-def main():
-    load_dotenv()
-    genius_access_token = os.environ["GENIUS_ACCESS_TOKEN"]
-    inabakumori_id = "2373395"
-    inabakumori_songs_info = get_songs_by_artist(inabakumori_id, genius_access_token)
-    for song_info in inabakumori_songs_info:
-        download_song_text(song_info=song_info)
-        download_song_image(genius_access_token, song_info=song_info)
-
-
-if __name__ == "__main__":
-    main()

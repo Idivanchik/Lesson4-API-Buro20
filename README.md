@@ -19,7 +19,11 @@ pip install -r requirements.txt
 
 ```
 >>>python search.py -s Lagtrain
-result type: song
+
+==================================================
+
+Searching by title: 
+
 title: 稲葉曇 (Inabakumori) - ラグトレイン (Lagtrain) ft. 歌愛ユキ (Kaai Yuki) (Romanized)
 artists: Genius Romanizations
 text_url: https://genius.com/Genius-romanizations-inabakumori-lagtrain-ft-kaai-yuki-romanized-lyrics
